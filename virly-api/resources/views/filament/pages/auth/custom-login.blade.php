@@ -133,7 +133,7 @@
                     <div class="relative flex items-center">
                         <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[18px] pointer-events-none">alternate_email</span>
                         <input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-[#131B2E] placeholder:text-slate-400 focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/15 shadow-sm transition-all"
-                               id="studioId" wire:model="data.email" placeholder="admin@virlystudio.id" required type="email" autofocus/>
+                               id="studioId" wire:model="data.email" placeholder="muhammadvirly350@gmail.com" required type="email" autofocus/>
                     </div>
                     @error('data.email')
                         <span class="text-xs font-medium text-error">{{ $message }}</span>

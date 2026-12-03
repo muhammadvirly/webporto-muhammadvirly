@@ -35,6 +35,9 @@ Route::get('/about', function () {
     ]);
 })->name('about');
 
+// Alias Login Laravel -> Filament Admin Login (tanpa registrasi publik)
+Route::redirect('/login', '/admin/login')->name('login');
+
 // Route Logout -> Kembali ke Halaman Home (Overview)
 Route::post('/logout', function (Request $request) {
     Auth::logout();

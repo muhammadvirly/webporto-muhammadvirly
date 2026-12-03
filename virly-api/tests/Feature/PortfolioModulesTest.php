@@ -15,6 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class PortfolioModulesTest extends TestCase
@@ -286,7 +287,7 @@ class PortfolioModulesTest extends TestCase
 
         $this->assertStringContainsString('value="Muhammad Virly"', $initialAdminHtml);
         $this->assertStringContainsString('value="3D Artist &amp; Animator"', $initialAdminHtml);
-        $this->assertStringContainsString('value="admin@gmail.com"', $initialAdminHtml);
+        $this->assertStringContainsString('value="muhammadvirly350@gmail.com"', $initialAdminHtml);
         $this->assertStringContainsString('value="Padang / Remote"', $initialAdminHtml);
         $this->assertStringContainsString('value="Bergabung Sejak 2023"', $initialAdminHtml);
 
@@ -629,5 +630,45 @@ class PortfolioModulesTest extends TestCase
         $this->assertStringContainsString('pl-0 lg:pl-72 flex flex-col min-h-screen min-w-0 max-w-full', $systemHtml);
         $this->assertStringContainsString('px-space-lg py-space-lg bg-[#faf8ff] flex-1 min-w-0 max-w-full', $systemHtml);
         $this->assertStringContainsString('grid-cols-1 xl:grid-cols-12 gap-space-lg items-start min-w-0 max-w-full', $systemHtml);
+    }
+
+    public function test_admin_only_production_auth_seeder_login_redirect_no_register_and_logout(): void
+    {
+        // 1. AdminUserSeeder provisions muhammadvirly350@gmail.com idempotently
+        $this->seed(\Database\Seeders\AdminUserSeeder::class);
+        $seededAdmin = User::where('email', 'muhammadvirly350@gmail.com')->first();
+        $this->assertNotNull($seededAdmin);
+        $this->assertSame('Muhammad Virly', $seededAdmin->name);
+        $this->assertTrue(Hash::check('virlywebporto251102', $seededAdmin->password));
+        $this->assertTrue($seededAdmin->canAccessPanel(filament()->getPanel('admin')));
+
+        // 2. Public registration routes are completely disabled
+        $this->get('/register')->assertNotFound();
+        $this->get('/admin/register')->assertNotFound();
+
+        // 3. /login redirects to /admin/login and guests cannot access /admin or /admin/*
+        $this->get('/login')->assertRedirect('/admin/login');
+        $this->get('/admin/login')->assertOk()->assertSee('muhammadvirly350@gmail.com');
+        $this->get('/admin/pengaturan-sistem')->assertRedirect('/admin/login');
+        $this->post('/admin/profile-settings')->assertRedirect('/admin/login');
+        $this->getJson('/admin/overview/realtime-data')->assertUnauthorized();
+        $this->get('/admin')->assertRedirect('/admin/login');
+
+        // 4. Logging in via Filament CustomLogin redirects to /admin and authenticates user
+        session()->forget('url.intended');
+        Livewire::test(\App\Filament\Pages\Auth\CustomLogin::class)
+            ->fillForm([
+                'email'    => 'muhammadvirly350@gmail.com',
+                'password' => 'virlywebporto251102',
+            ])
+            ->call('authenticate')
+            ->assertRedirect('/admin');
+
+        $this->assertAuthenticatedAs($seededAdmin);
+        $this->get('/admin')->assertOk();
+
+        // 5. Logout clears auth cleanly and redirects to home
+        $this->post('/logout')->assertRedirect('/');
+        $this->assertGuest();
     }
 }

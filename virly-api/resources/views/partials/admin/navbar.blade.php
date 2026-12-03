@@ -160,7 +160,7 @@
                 {{-- Info Singkat Akun (Muncul di layar kecil/mobile) --}}
                 <div class="px-4 py-2 border-b border-outline-variant/30 md:hidden">
                     <p class="text-sm font-semibold text-on-surface truncate">{{ auth()->user()->name ?? 'Muhammad Virly' }}</p>
-                    <p class="text-xs text-on-surface-variant truncate">{{ auth()->user()->email ?? 'admin@gmail.com' }}</p>
+                    <p class="text-xs text-on-surface-variant truncate">{{ auth()->user()->email ?? env('ADMIN_EMAIL', 'muhammadvirly350@gmail.com') }}</p>
                 </div>
 
                 {{-- Tombol Profil Studio --}}

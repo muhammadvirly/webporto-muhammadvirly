@@ -1,2 +1,4 @@
 .netlify
+.vercel
 /netlify-dist
+.phpunit.result.cache

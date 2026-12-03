@@ -1,6 +1,6 @@
 @php
     $sys = $system ?? \App\Models\SiteSetting::current()->toSystemArray();
-    $currentAdminEmail = $adminEmail ?? (auth()->user()?->email ?? 'admin@gmail.com');
+    $currentAdminEmail = $adminEmail ?? (auth()->user()?->email ?? (string) env('ADMIN_EMAIL', 'muhammadvirly350@gmail.com'));
 @endphp
 
 <div class="bg-[#faf8ff] font-body text-on-surface antialiased min-h-screen overflow-x-clip">
@@ -95,7 +95,7 @@
 
                                 <div id="admin-email-edit-row" class="hidden p-3.5 rounded-xl bg-[#f8f9fe] border border-blue-200/70 flex flex-col gap-1.5">
                                     <label for="input-admin-email" class="text-[11.5px] text-slate-700 font-semibold">Email Administrator Baru</label>
-                                    <input id="input-admin-email" type="email" value="{{ $currentAdminEmail }}" placeholder="admin@gmail.com" class="w-full px-3 py-2 rounded-xl bg-white text-slate-800 placeholder:text-slate-400 text-[12.5px] focus:outline-none focus:ring-1 focus:ring-blue-400 border border-slate-200 transition-all">
+                                    <input id="input-admin-email" type="email" value="{{ $currentAdminEmail }}" placeholder="muhammadvirly350@gmail.com" class="w-full px-3 py-2 rounded-xl bg-white text-slate-800 placeholder:text-slate-400 text-[12.5px] focus:outline-none focus:ring-1 focus:ring-blue-400 border border-slate-200 transition-all">
                                 </div>
 
                                 <div class="flex flex-col gap-3">

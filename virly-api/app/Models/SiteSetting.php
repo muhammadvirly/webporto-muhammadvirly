@@ -61,7 +61,7 @@ class SiteSetting extends Model
             'profile_name'          => 'Muhammad Virly',
             'profile_role'          => '3D Artist & Animator',
             'profile_availability'  => 'Tersedia untuk Proyek & Kerja Sama',
-            'profile_email'         => 'admin@gmail.com',
+            'profile_email'         => (string) env('ADMIN_EMAIL', 'muhammadvirly350@gmail.com'),
             'profile_location'      => 'Padang / Remote',
             'profile_joined_period' => 'Bergabung Sejak 2023',
             'profile_skills'        => '3D Modeling, Rigging, Lighting & Rendering',

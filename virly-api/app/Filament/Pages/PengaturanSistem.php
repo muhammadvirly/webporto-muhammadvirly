@@ -24,7 +24,7 @@ class PengaturanSistem extends Page
     {
         return [
             'system'     => SiteSetting::current()->toSystemArray(),
-            'adminEmail' => auth()->user()?->email ?? 'admin@gmail.com',
+            'adminEmail' => auth()->user()?->email ?? (string) env('ADMIN_EMAIL', 'muhammadvirly350@gmail.com'),
         ];
     }
 }
