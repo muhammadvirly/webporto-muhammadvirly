@@ -1,0 +1,116 @@
+/* ==========================================================
+   partials.css — Styling Navbar & Footer
+   ========================================================== */
+
+/* ── NAVBAR ── */
+#navbar {
+    background-color: rgba(0, 0, 0, 0.80);
+    border-bottom: 1px solid rgba(39, 39, 58, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Navbar scrolled — lebih pekat & shadow */
+#navbar.scrolled {
+    background-color: rgba(10, 10, 12, 0.95);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Desktop Menu Links */
+#navbar .nav-link {
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+#navbar .nav-link:hover {
+    color: var(--accent-primary);
+}
+
+/* Brand Logo */
+#navbar .nav-brand {
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+}
+
+/* Portfolio Button (Desktop) */
+.nav-portfolio-btn {
+    background-color: var(--accent-primary);
+    color: var(--text-primary);
+    box-shadow: 0 4px 15px var(--accent-glow);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.nav-portfolio-btn:hover {
+    background-color: var(--accent-hover);
+    transform: scale(1.03);
+}
+
+/* Dropdown Box */
+.nav-dropdown {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+.nav-dropdown a {
+    color: var(--text-muted);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+.nav-dropdown a:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-tertiary);
+}
+
+/* Mobile Menu Panel */
+#mobile-menu {
+    background-color: rgba(18, 18, 24, 0.95);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+#mobile-menu a {
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+#mobile-menu a:hover {
+    color: var(--accent-primary);
+}
+
+/* Mobile Portfolio Cards */
+.mobile-portfolio-card {
+    background-color: var(--bg-tertiary);
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+}
+.mobile-portfolio-card:hover {
+    color: var(--text-primary);
+}
+
+/* Hamburger Icon */
+#mobile-menu-btn {
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+#mobile-menu-btn:hover {
+    color: var(--text-primary);
+}
+
+
+/* ── FOOTER ── */
+footer {
+    background-color: var(--bg-primary);
+    border-top: 1px solid rgba(39, 39, 58, 0.5);
+}
+
+footer .footer-social-link {
+    color: var(--text-dimmed);
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+footer .footer-social-link:hover {
+    color: var(--accent-primary);
+    transform: translateY(-2px);
+}
+footer .footer-social-link.instagram:hover {
+    color: var(--instagram-pink);
+}
+
+footer .footer-copyright {
+    color: var(--text-dimmed);
+}

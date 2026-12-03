@@ -1,0 +1,9 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "netlify-dist"
+
+[[headers]]
+  for = "/storage/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

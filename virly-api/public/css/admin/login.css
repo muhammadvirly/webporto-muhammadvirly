@@ -1,0 +1,155 @@
+/* ==========================================================
+   login.css — Styling Halaman /admin/login
+   Override Filament login agar selaras dengan tema portofolio
+   ========================================================== */
+
+/* ── Halaman Login Background ── */
+.fi-simple-layout {
+    background-color: var(--admin-bg-primary) !important;
+    min-height: 100vh;
+}
+
+/* ── Card Login (Container Tengah) ── */
+.fi-simple-main-ctn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.fi-simple-page {
+    background-color: var(--admin-bg-secondary) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 1rem !important;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        0 0 40px var(--admin-accent-glow) !important;
+    max-width: 420px;
+    width: 100%;
+    padding: 2rem !important;
+}
+
+/* ── Logo / Brand di Login ── */
+.fi-logo,
+.fi-simple-header {
+    text-align: center;
+}
+.fi-logo {
+    color: var(--admin-text-primary) !important;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+/* ── Heading Login ── */
+.fi-simple-header h1,
+.fi-simple-header .fi-header-heading {
+    color: var(--admin-text-primary) !important;
+    font-weight: 700;
+}
+.fi-simple-header p {
+    color: var(--admin-text-muted) !important;
+}
+
+/* ── Label ── */
+.fi-fo-field-wrp label,
+.fi-fo-field-wrp .fi-fo-field-wrp-label {
+    color: var(--admin-text-muted) !important;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+/* ── Input Fields ── */
+.fi-input,
+.fi-input-wrp,
+input.fi-input {
+    background-color: var(--admin-bg-input) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 0.75rem !important;
+    color: var(--admin-text-primary) !important;
+    font-size: 0.875rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+.fi-input::placeholder,
+input.fi-input::placeholder {
+    color: var(--admin-text-placeholder) !important;
+}
+.fi-input:focus,
+input.fi-input:focus,
+.fi-input-wrp:focus-within {
+    border-color: var(--admin-accent) !important;
+    box-shadow: 0 0 0 3px var(--admin-accent-glow) !important;
+    outline: none !important;
+}
+
+/* ── Input Wrapper (email/password container) ── */
+.fi-input-wrp {
+    background-color: var(--admin-bg-input) !important;
+    border-radius: 0.75rem !important;
+    overflow: hidden;
+}
+
+/* ── Show/Hide Password Toggle ── */
+.fi-input-wrp button[type="button"],
+button[x-on\:click="togglePasswordVisibility"] {
+    color: var(--admin-text-dimmed) !important;
+    transition: color 0.2s ease;
+}
+.fi-input-wrp button[type="button"]:hover {
+    color: var(--admin-accent) !important;
+}
+
+/* ── Remember Me Checkbox ── */
+.fi-checkbox-input {
+    border-color: var(--admin-border) !important;
+    background-color: var(--admin-bg-input) !important;
+}
+.fi-checkbox-input:checked {
+    background-color: var(--admin-accent) !important;
+    border-color: var(--admin-accent) !important;
+}
+.fi-fo-checkbox label span {
+    color: var(--admin-text-muted) !important;
+    font-size: 0.8125rem;
+}
+
+/* ── Sign In Button ── */
+.fi-btn-primary,
+.fi-simple-page .fi-btn {
+    background-color: var(--admin-accent) !important;
+    color: var(--admin-text-primary) !important;
+    border: none !important;
+    border-radius: 0.75rem !important;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.75rem 1.5rem !important;
+    box-shadow: 0 10px 25px var(--admin-accent-shadow) !important;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease !important;
+    width: 100%;
+}
+.fi-btn-primary:hover,
+.fi-simple-page .fi-btn:hover {
+    background-color: var(--admin-accent-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px var(--admin-accent-shadow) !important;
+}
+.fi-btn-primary:active,
+.fi-simple-page .fi-btn:active {
+    transform: translateY(0);
+}
+
+/* ── Validation Error ── */
+.fi-fo-field-wrp-error-message {
+    color: var(--admin-danger) !important;
+    font-size: 0.75rem;
+}
+
+/* ── Links (Forgot Password, etc.) ── */
+.fi-link {
+    color: var(--admin-accent) !important;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+.fi-link:hover {
+    color: var(--admin-accent-hover) !important;
+}

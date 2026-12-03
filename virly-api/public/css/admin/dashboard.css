@@ -1,0 +1,332 @@
+/* ==========================================================
+   dashboard.css — Styling Layout Dashboard Admin
+   Override Filament panel agar selaras dengan tema portofolio
+   ========================================================== */
+
+/* ══════════════════════════════════════════════════════════
+   GLOBAL OVERRIDES
+   ══════════════════════════════════════════════════════════ */
+
+/* Body admin panel */
+.fi-body {
+    background-color: var(--admin-bg-primary) !important;
+    color: var(--admin-text-secondary);
+    font-family: var(--admin-font);
+}
+
+/* ══════════════════════════════════════════════════════════
+   SIDEBAR
+   ══════════════════════════════════════════════════════════ */
+.fi-sidebar {
+    background-color: var(--admin-sidebar-bg) !important;
+    border-right: 1px solid var(--admin-border) !important;
+}
+
+/* Sidebar header / brand */
+.fi-sidebar-header {
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+/* Nav items */
+.fi-sidebar-item a,
+.fi-sidebar-nav .fi-sidebar-item-button {
+    color: var(--admin-text-muted) !important;
+    border-radius: 0.5rem;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+.fi-sidebar-item a:hover,
+.fi-sidebar-nav .fi-sidebar-item-button:hover {
+    color: var(--admin-text-primary) !important;
+    background-color: var(--admin-sidebar-hover) !important;
+}
+
+/* Active nav item */
+.fi-sidebar-item-active a,
+.fi-sidebar-item-active .fi-sidebar-item-button,
+.fi-sidebar-item a.fi-active {
+    color: var(--admin-sidebar-active-text) !important;
+    background-color: var(--admin-sidebar-active) !important;
+}
+.fi-sidebar-item-active .fi-sidebar-item-icon,
+.fi-sidebar-item a.fi-active .fi-sidebar-item-icon {
+    color: var(--admin-accent) !important;
+}
+
+/* Nav group labels */
+.fi-sidebar-group-label {
+    color: var(--admin-text-dimmed) !important;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════════════════
+   TOPBAR
+   ══════════════════════════════════════════════════════════ */
+.fi-topbar {
+    background-color: var(--admin-bg-primary) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Global search */
+.fi-global-search-input {
+    background-color: var(--admin-bg-secondary) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 0.75rem !important;
+    color: var(--admin-text-primary) !important;
+}
+.fi-global-search-input:focus {
+    border-color: var(--admin-accent) !important;
+    box-shadow: 0 0 0 3px var(--admin-accent-glow) !important;
+}
+
+/* User menu avatar ring */
+.fi-avatar {
+    ring-color: var(--admin-accent) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   MAIN CONTENT AREA
+   ══════════════════════════════════════════════════════════ */
+.fi-page {
+    background-color: var(--admin-bg-primary) !important;
+}
+
+/* Page header */
+.fi-header-heading {
+    color: var(--admin-text-primary) !important;
+    font-weight: 800;
+}
+.fi-header-subheading {
+    color: var(--admin-text-muted) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CARDS / PANELS / SECTIONS
+   ══════════════════════════════════════════════════════════ */
+.fi-section,
+.fi-section-content-ctn,
+.fi-ta-ctn {
+    background-color: var(--admin-bg-secondary) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 0.75rem !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   TABLES (CRUD — Aset 3D / Proyek)
+   ══════════════════════════════════════════════════════════ */
+.fi-ta-header-cell {
+    background-color: var(--admin-bg-secondary) !important;
+    color: var(--admin-text-muted) !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.fi-ta-row {
+    background-color: var(--admin-bg-secondary) !important;
+    border-bottom: 1px solid rgba(39, 39, 58, 0.5) !important;
+    transition: background-color 0.15s ease;
+}
+.fi-ta-row:hover {
+    background-color: var(--admin-bg-tertiary) !important;
+}
+
+.fi-ta-cell {
+    color: var(--admin-text-secondary) !important;
+    font-size: 0.8125rem;
+}
+
+/* Striped rows (optional) */
+.fi-ta-row:nth-child(even) {
+    background-color: rgba(18, 18, 24, 0.5) !important;
+}
+
+/* Table empty state */
+.fi-ta-empty-state {
+    color: var(--admin-text-dimmed) !important;
+}
+
+/* Pagination */
+.fi-ta-pagination {
+    border-top: 1px solid var(--admin-border) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   FORM FIELDS (Edit/Create Aset/Proyek)
+   ══════════════════════════════════════════════════════════ */
+.fi-fo-field-wrp label {
+    color: var(--admin-text-muted) !important;
+    font-weight: 600;
+    font-size: 0.8125rem;
+}
+
+.fi-input,
+.fi-input-wrp,
+.fi-select-input,
+.fi-textarea {
+    background-color: var(--admin-bg-input) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 0.75rem !important;
+    color: var(--admin-text-primary) !important;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.fi-input:focus,
+.fi-textarea:focus,
+.fi-input-wrp:focus-within {
+    border-color: var(--admin-accent) !important;
+    box-shadow: 0 0 0 3px var(--admin-accent-glow) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   MODALS
+   ══════════════════════════════════════════════════════════ */
+.fi-modal-window {
+    background-color: var(--admin-bg-secondary) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6) !important;
+}
+.fi-modal-heading {
+    color: var(--admin-text-primary) !important;
+    font-weight: 700;
+}
+.fi-modal-description {
+    color: var(--admin-text-muted) !important;
+}
+
+/* Modal overlay */
+.fi-modal-close-overlay {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   WIDGETS / STATS
+   ══════════════════════════════════════════════════════════ */
+.fi-wi-stats-overview-stat {
+    background-color: var(--admin-bg-secondary) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 0.75rem !important;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+}
+.fi-wi-stats-overview-stat:hover {
+    border-color: var(--admin-accent) !important;
+    transform: translateY(-2px);
+}
+
+.fi-wi-stats-overview-stat-label {
+    color: var(--admin-text-muted) !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.fi-wi-stats-overview-stat-value {
+    color: var(--admin-text-primary) !important;
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+.fi-wi-stats-overview-stat-description {
+    color: var(--admin-text-dimmed) !important;
+    font-size: 0.75rem;
+}
+
+/* Chart widget card */
+.fi-wi-chart {
+    background-color: var(--admin-bg-secondary) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 0.75rem !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BUTTONS
+   ══════════════════════════════════════════════════════════ */
+
+/* Primary button */
+.fi-btn-primary {
+    background-color: var(--admin-accent) !important;
+    color: var(--admin-text-primary) !important;
+    border-radius: 0.75rem !important;
+    font-weight: 700;
+    box-shadow: 0 4px 15px var(--admin-accent-glow) !important;
+    transition: background-color 0.3s ease, transform 0.2s ease !important;
+}
+.fi-btn-primary:hover {
+    background-color: var(--admin-accent-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* Danger button */
+.fi-btn-danger {
+    background-color: var(--admin-danger) !important;
+    color: var(--admin-text-primary) !important;
+    border-radius: 0.75rem !important;
+}
+
+/* Ghost / outlined buttons */
+.fi-btn-outlined {
+    border: 1px solid var(--admin-border) !important;
+    color: var(--admin-text-muted) !important;
+    border-radius: 0.75rem !important;
+}
+.fi-btn-outlined:hover {
+    border-color: var(--admin-accent) !important;
+    color: var(--admin-accent) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   NOTIFICATIONS / TOASTS
+   ══════════════════════════════════════════════════════════ */
+.fi-no-notification {
+    background-color: var(--admin-bg-secondary) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 0.75rem !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BADGES
+   ══════════════════════════════════════════════════════════ */
+.fi-badge {
+    border-radius: 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+.fi-badge-primary {
+    background-color: var(--admin-accent-glow) !important;
+    color: var(--admin-accent) !important;
+}
+.fi-badge-success {
+    background-color: rgba(52, 211, 153, 0.1) !important;
+    color: var(--admin-success) !important;
+}
+.fi-badge-danger {
+    background-color: rgba(248, 113, 113, 0.1) !important;
+    color: var(--admin-danger) !important;
+}
+.fi-badge-warning {
+    background-color: rgba(251, 191, 36, 0.1) !important;
+    color: var(--admin-warning) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SCROLLBAR (Admin Panel)
+   ══════════════════════════════════════════════════════════ */
+.fi-sidebar::-webkit-scrollbar,
+.fi-ta-ctn::-webkit-scrollbar {
+    width: 4px;
+}
+.fi-sidebar::-webkit-scrollbar-track,
+.fi-ta-ctn::-webkit-scrollbar-track {
+    background: var(--admin-bg-primary);
+}
+.fi-sidebar::-webkit-scrollbar-thumb,
+.fi-ta-ctn::-webkit-scrollbar-thumb {
+    background: var(--admin-border);
+    border-radius: 2px;
+}

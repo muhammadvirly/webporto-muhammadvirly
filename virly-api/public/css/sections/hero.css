@@ -1,0 +1,80 @@
+/* ==========================================================
+   hero.css — Styling Section Hero
+   ========================================================== */
+
+/* ── Background & Overlay ── */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.70);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+}
+
+/* ── Efek Glow Orange di Belakang Judul ── */
+.hero-glow {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24rem;
+    height: 24rem;
+    background-color: var(--accent-glow);
+    border-radius: 50%;
+    filter: blur(48px);
+    pointer-events: none;
+}
+@media (min-width: 640px) {
+    .hero-glow {
+        width: 28rem;
+        height: 28rem;
+    }
+}
+
+/* ── Heading Hero ── */
+.hero-title {
+    color: var(--text-primary);
+    transition: all 0.7s ease;
+}
+
+/* ── Deskripsi Hero ── */
+.hero-description {
+    color: var(--text-muted);
+}
+.hero-description .highlight {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ── CTA Buttons ── */
+.hero-cta-primary {
+    background-color: var(--accent-primary);
+    color: var(--text-primary);
+    box-shadow: 0 10px 25px var(--accent-shadow);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.hero-cta-primary:hover {
+    background-color: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+.hero-cta-secondary {
+    background-color: rgba(18, 18, 24, 0.80);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.hero-cta-secondary:hover {
+    border-color: var(--text-dimmed);
+    transform: scale(1.05);
+}

@@ -1,0 +1,44 @@
+/* ==========================================================
+   Admin variables.css — CSS Custom Properties untuk Panel Admin
+   Selaras dengan tema dark-mode portofolio publik
+   ========================================================== */
+
+:root {
+    /* ── Background (sama dengan frontend) ── */
+    --admin-bg-primary:    #0A0A0C;
+    --admin-bg-secondary:  #121218;
+    --admin-bg-tertiary:   #1A1A24;
+    --admin-bg-input:      #0D0D12;
+
+    /* ── Border ── */
+    --admin-border:        #27273A;
+    --admin-border-focus:  #F97316;
+
+    /* ── Text ── */
+    --admin-text-primary:   #FFFFFF;
+    --admin-text-secondary: #E2E8F0;
+    --admin-text-muted:     #9CA3AF;
+    --admin-text-dimmed:    #6B7280;
+    --admin-text-placeholder: #4B5563;
+
+    /* ── Accent (Orange) ── */
+    --admin-accent:        #F97316;
+    --admin-accent-hover:  #EA580C;
+    --admin-accent-glow:   rgba(249, 115, 22, 0.15);
+    --admin-accent-shadow: rgba(249, 115, 22, 0.25);
+
+    /* ── Status Colors ── */
+    --admin-success:  #34D399;
+    --admin-warning:  #FBBF24;
+    --admin-danger:   #F87171;
+    --admin-info:     #60A5FA;
+
+    /* ── Sidebar ── */
+    --admin-sidebar-bg:       #0A0A0C;
+    --admin-sidebar-hover:    #1A1A24;
+    --admin-sidebar-active:   rgba(249, 115, 22, 0.10);
+    --admin-sidebar-active-text: #F97316;
+
+    /* ── Font ── */
+    --admin-font: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}

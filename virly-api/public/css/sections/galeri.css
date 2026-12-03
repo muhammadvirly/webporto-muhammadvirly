@@ -1,0 +1,154 @@
+/* ==========================================================
+   galeri.css — Styling Grid, Card, Slider & Hover Galeri Aset 3D
+   ========================================================== */
+
+/* ── Section Container ── */
+.galeri-section {
+    background-color: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+}
+
+/* ── Section Header ── */
+.galeri-title {
+    color: var(--text-primary);
+}
+.galeri-subtitle {
+    color: var(--text-dimmed);
+}
+
+/* ── Desktop Grid ── */
+.galeri-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+@media (min-width: 768px) {
+    .galeri-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (min-width: 1024px) {
+    .galeri-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ── Aset Card (Desktop & Mobile) ── */
+.galeri-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.galeri-card:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 30px var(--accent-glow);
+}
+
+/* ── Card Image ── */
+.galeri-card-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.galeri-card:hover .galeri-card-img {
+    transform: scale(1.05);
+}
+
+/* ── Card Body ── */
+.galeri-card-body {
+    padding: 1rem 1.25rem;
+}
+.galeri-card-title {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+.galeri-card-desc {
+    color: var(--text-dimmed);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+/* ── Task Tag ── */
+.galeri-tag {
+    display: inline-block;
+    background-color: var(--accent-glow);
+    color: var(--accent-primary);
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ── Mobile Horizontal Slider ── */
+.galeri-mobile-slider {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.galeri-mobile-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.galeri-mobile-card {
+    flex: 0 0 72%;
+    max-width: 280px;
+    scroll-snap-align: start;
+}
+@media (min-width: 400px) {
+    .galeri-mobile-card {
+        flex: 0 0 65%;
+    }
+}
+
+/* ── Show More / Less Button ── */
+.galeri-toggle-btn {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+.galeri-toggle-btn:hover {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.galeri-toggle-btn.active {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+/* ── Animasi Appear untuk Extra Items ── */
+.galeri-extra-item {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.galeri-extra-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Divider Antar Kategori ── */
+.galeri-divider {
+    border-bottom: 1px solid var(--border-color);
+}

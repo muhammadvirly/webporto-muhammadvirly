@@ -1,0 +1,91 @@
+/* ==========================================================
+   variables.css — CSS Custom Properties (Tema Global)
+   Semua variabel warna, font, dan utilitas scrollbar
+   ========================================================== */
+
+:root {
+    /* ── Background ── */
+    --bg-primary:    #0A0A0C;   /* Latar utama (body) */
+    --bg-secondary:  #121218;   /* Card / panel */
+    --bg-tertiary:   #1A1A24;   /* Elemen interaktif / hover */
+
+    /* ── Border ── */
+    --border-color:  #27273A;   /* Garis batas default */
+
+    /* ── Text ── */
+    --text-primary:   #FFFFFF;  /* Judul / heading */
+    --text-secondary: #E2E8F0;  /* Body teks */
+    --text-muted:     #9CA3AF;  /* Teks sekunder / deskripsi */
+    --text-dimmed:    #6B7280;  /* Teks sangat redup */
+
+    /* ── Accent (Orange) ── */
+    --accent-primary: #F97316;  /* Warna aksen utama */
+    --accent-hover:   #EA580C;  /* Hover aksen */
+    --accent-glow:    rgba(249, 115, 22, 0.10);  /* Glow / shadow aksen */
+    --accent-shadow:  rgba(249, 115, 22, 0.25);  /* Shadow CTA */
+
+    /* ── Pipeline Step Colors ── */
+    --pipeline-purple:  #8B5CF6;
+    --pipeline-blue:    #60A5FA;
+    --pipeline-green:   #34D399;
+    --pipeline-yellow:  #FBBF24;
+    --pipeline-pink:    #F472B6;
+    --pipeline-cyan:    #22D3EE;
+    --pipeline-red:     #F87171;
+
+    /* ── Social Brand Colors ── */
+    --youtube-red:   #FF0000;
+    --instagram-pink: #E1306C;
+
+    /* ── Font Family ── */
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ==========================================================
+   Global Base Styles
+   ========================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================
+   Scrollbar Utility
+   ========================================================== */
+
+/* Sembunyikan scrollbar horizontal pada galeri mobile */
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+
+/* Custom scrollbar untuk body / konten utama */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-dimmed);
+}
