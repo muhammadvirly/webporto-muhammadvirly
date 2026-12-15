@@ -6,12 +6,12 @@
     };
 @endphp
 
-<div class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen">
+<div class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen overflow-x-clip">
     {{-- SIDEBAR --}}
     @include('partials.admin.sidebar')
 
     {{-- MAIN CONTENT AREA --}}
-    <div class="pl-0 lg:pl-72 flex flex-col min-h-screen">
+    <div class="pl-0 lg:pl-72 flex flex-col min-h-screen min-w-0 max-w-full">
         {{-- NAVBAR --}}
         @include('partials.admin.navbar', [
             'searchPlaceholder' => 'Cari aset, pipeline, proyek, tiket, atau pengaturan...',

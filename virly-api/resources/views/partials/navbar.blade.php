@@ -31,8 +31,8 @@
                    data-target="tentang" href="#tentang">Tentang</a>
                 <a class="nav-link px-3.5 py-1.5 font-label-lg text-label-lg rounded-lg transition-colors text-on-surface-variant hover:text-primary hover:bg-surface-container-low"
                    data-target="katalog-aset" href="#katalog-aset">Aset 3D</a>
-                <a class="nav-link px-3.5 py-1.5 font-label-lg text-label-lg rounded-lg transition-colors text-on-surface-variant hover:text-primary hover:bg-surface-container-low"
-                   data-target="pipeline" href="#pipeline">Pipeline</a>
+                <!-- <a class="nav-link px-3.5 py-1.5 font-label-lg text-label-lg rounded-lg transition-colors text-on-surface-variant hover:text-primary hover:bg-surface-container-low"
+                   data-target="pipeline" href="#pipeline">Pipeline</a> -->
                 <a class="nav-link px-3.5 py-1.5 font-label-lg text-label-lg rounded-lg transition-colors text-on-surface-variant hover:text-primary hover:bg-surface-container-low"
                    data-target="proyek" href="#proyek">Proyek</a>
                 <a class="nav-link px-3.5 py-1.5 font-label-lg text-label-lg rounded-lg transition-colors text-on-surface-variant hover:text-primary hover:bg-surface-container-low"

@@ -53,10 +53,6 @@
                     <div id="hero-stat-assets-count" class="font-headline-md text-headline-md text-primary">{{ ($assets3d ?? collect())->count() }}</div>
                     <div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Produksi Aset 3D</div>
                 </div>
-                <div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
-                    <div id="hero-stat-pipeline-count" class="font-headline-md text-headline-md text-primary">{{ str_pad((string) ($pipelineSteps ?? collect())->count(), 2, '0', STR_PAD_LEFT) }}</div>
-                    <div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Tahap Pipeline</div>
-                </div>
             </div>
         </div>
 

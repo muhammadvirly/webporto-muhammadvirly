@@ -201,8 +201,16 @@
                                     </div>
                                 </div>
                             @empty
-                                <div class="bg-surface-container-lowest rounded-xl p-8 text-center text-on-surface-variant shadow-sm">
-                                    Belum ada pesan masuk. Pesan dari portofolio publik maupun input manual akan tampil di sini.
+                                <div class="bg-surface-container-lowest rounded-xl p-10 text-center shadow-sm border border-dashed border-outline-variant/50 flex flex-col items-center gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-[26px]">mark_email_read</span>
+                                    </div>
+                                    <div class="space-y-1 max-w-sm">
+                                        <h3 class="font-title-md text-title-md font-bold text-on-surface">Belum Ada Pesan Masuk</h3>
+                                        <p class="font-body-md text-body-md text-on-surface-variant">
+                                            Kotak masuk masih kosong. Pesan kerja sama dari portofolio publik maupun tiket manual akan tampil di sini.
+                                        </p>
+                                    </div>
                                 </div>
                             @endforelse
                         </div>
@@ -211,6 +219,17 @@
                     {{-- Kolom Kanan: Penampung Isi Pesan & Form Balasan Singkat --}}
                     <div class="xl:col-span-5 flex flex-col gap-4 sticky top-24">
                         <div id="inquiry-detail-panel" class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-4">
+                            <div id="inquiry-detail-empty" class="{{ $firstInquiry ? 'hidden' : '' }} py-10 px-4 text-center flex flex-col items-center gap-2.5">
+                                <div class="w-11 h-11 rounded-xl bg-surface-container text-on-surface-variant flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[24px]">inbox</span>
+                                </div>
+                                <div class="font-title-md text-title-md font-bold text-on-surface">Tidak Ada Tiket Dipilih</div>
+                                <p class="font-label-sm text-label-sm text-on-surface-variant max-w-xs">
+                                    Saat ada pesan masuk dari pengunjung atau tiket baru dibuat, detail pengirim dan kolom balasan akan muncul di sini.
+                                </p>
+                            </div>
+
+                            <div id="inquiry-detail-content" class="{{ $firstInquiry ? '' : 'hidden' }} flex flex-col gap-4">
                             <div class="flex items-start justify-between gap-3 pb-3 border-b border-surface-container-high/60">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <div id="detail-initials" class="w-11 h-11 rounded-xl bg-primary-fixed text-primary font-bold flex items-center justify-center font-title-md text-title-md shrink-0">
@@ -286,6 +305,7 @@
                                     <span class="material-symbols-outlined text-[16px]">send</span>
                                     <span>Kirim Balasan</span>
                                 </button>
+                            </div>
                             </div>
                         </div>
                     </div>
@@ -468,7 +488,54 @@
                         ? 'inquiry-tab-btn px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold shrink-0 cursor-pointer'
                         : 'inquiry-tab-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-sm text-label-sm font-semibold shrink-0 transition-colors cursor-pointer';
                 });
+
+                syncGlobalInquiryBadges();
             }
+
+            function syncGlobalInquiryBadges() {
+                const waitingCount = Number(state.metrics?.waiting_count ?? 0);
+                ['sidebar-waiting-inquiries-badge', 'navbar-waiting-inquiries-badge'].forEach((id) => {
+                    const badge = document.getElementById(id);
+                    if (!badge) return;
+                    badge.textContent = waitingCount;
+                    badge.classList.toggle('hidden', waitingCount <= 0);
+                    badge.classList.toggle('inline-flex', waitingCount > 0);
+                });
+
+                const navSub = document.getElementById('navbar-notif-subtitle');
+                if (navSub) navSub.textContent = `${waitingCount} pesan menunggu balasan`;
+
+                const navList = document.getElementById('navbar-notif-list');
+                if (navList) {
+                    const waitingItems = (state.inquiries || []).filter((i) => i.status !== 'replied').slice(0, 5);
+                    navList.innerHTML = waitingItems.length ? waitingItems.map((i) => `
+                        <div class="p-3 hover:bg-surface-container-low/70 transition-colors flex flex-col gap-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-on-surface truncate">${escapeHtml(i.sender_name)}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-primary-fixed text-primary text-[10px] font-bold shrink-0">${escapeHtml(i.category)}</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant line-clamp-1">${escapeHtml(i.subject)}</p>
+                            <div class="flex items-center justify-between pt-1">
+                                <span class="text-[11px] text-secondary">${escapeHtml(i.ticket_code)} &bull; ${escapeHtml(i.created_human)}</span>
+                                <a href="{{ url('/admin/pesan-and-sla-karier') }}?pesan=${i.id}" class="text-[11px] font-bold text-primary hover:underline flex items-center gap-0.5">
+                                    <span>Balas di Halaman Pesan</span>
+                                    <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+                                </a>
+                            </div>
+                        </div>`).join('') : '<div class="p-4 text-center text-xs text-on-surface-variant">Semua pesan masuk sudah dibalas.</div>';
+                }
+            }
+
+            window.resetInquiryFilters = function () {
+                state.filter = 'all';
+                state.search = '';
+                if (elSearch) elSearch.value = '';
+                const navSearch = document.getElementById('admin-navbar-search');
+                if (navSearch) navSearch.value = '';
+                updateKpisAndTabs();
+                renderList();
+                renderDetail();
+            };
 
             function getFilteredInquiries() {
                 let items = [...state.inquiries];
@@ -510,7 +577,37 @@
                 const items = getFilteredInquiries();
 
                 if (!items.length) {
-                    elList.innerHTML = '<div class="bg-surface-container-lowest rounded-xl p-8 text-center text-on-surface-variant shadow-sm">Tidak ada pesan yang cocok dengan filter saat ini.</div>';
+                    state.selectedId = null;
+                    if (!state.inquiries.length) {
+                        elList.innerHTML = `
+                            <div class="bg-surface-container-lowest rounded-xl p-10 text-center shadow-sm border border-dashed border-outline-variant/50 flex flex-col items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[26px]">mark_email_read</span>
+                                </div>
+                                <div class="space-y-1 max-w-sm">
+                                    <h3 class="font-title-md text-title-md font-bold text-on-surface">Belum Ada Pesan Masuk</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant">Kotak masuk masih kosong. Pesan kerja sama dari portofolio publik maupun tiket manual akan tampil di sini.</p>
+                                </div>
+                                <button type="button" onclick="document.getElementById('btn-open-new-inquiry-modal')?.click()" class="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-primary-container transition-colors cursor-pointer">
+                                    <span class="material-symbols-outlined text-[16px]">add</span>
+                                    <span>Tambah Pesan Baru</span>
+                                </button>
+                            </div>`;
+                    } else {
+                        elList.innerHTML = `
+                            <div class="bg-surface-container-lowest rounded-xl p-10 text-center shadow-sm border border-dashed border-outline-variant/50 flex flex-col items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-surface-container text-on-surface-variant flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[24px]">search_off</span>
+                                </div>
+                                <div class="space-y-1 max-w-sm">
+                                    <h3 class="font-title-md text-title-md font-bold text-on-surface">Tidak Ada Pesan yang Cocok</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant">Tidak ada tiket pada filter atau kata kunci pencarian saat ini.</p>
+                                </div>
+                                <button type="button" onclick="resetInquiryFilters()" class="mt-1 px-4 py-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm font-semibold transition-colors cursor-pointer">
+                                    Reset Filter
+                                </button>
+                            </div>`;
+                    }
                     return;
                 }
 
@@ -572,21 +669,20 @@
                 const deleteBtn = document.getElementById('btn-delete-inquiry');
                 const sentBox = document.getElementById('detail-sent-reply-box');
                 const sentText = document.getElementById('detail-sent-reply-text');
+                const emptyBox = document.getElementById('inquiry-detail-empty');
+                const contentBox = document.getElementById('inquiry-detail-content');
 
                 if (!item) {
-                    document.getElementById('detail-initials').textContent = 'IN';
-                    document.getElementById('detail-sender-name').textContent = 'Pilih Pesan';
-                    document.getElementById('detail-sender-meta').textContent = 'Tidak ada tiket dipilih';
-                    document.getElementById('detail-sender-email').textContent = '';
-                    document.getElementById('detail-ticket-code').textContent = '-';
-                    document.getElementById('detail-sla-status').textContent = 'Batas SLA: -';
-                    document.getElementById('detail-subject').textContent = 'Belum ada pesan dipilih';
-                    document.getElementById('detail-message').textContent = 'Pilih salah satu pesan di sebelah kiri untuk membaca isi lengkap dan membalas.';
+                    if (emptyBox) emptyBox.classList.remove('hidden');
+                    if (contentBox) contentBox.classList.add('hidden');
                     if (elTextarea) elTextarea.value = '';
                     if (deleteBtn) deleteBtn.classList.add('hidden');
                     if (sentBox) sentBox.classList.add('hidden');
                     return;
                 }
+
+                if (emptyBox) emptyBox.classList.add('hidden');
+                if (contentBox) contentBox.classList.remove('hidden');
 
                 document.getElementById('detail-initials').textContent = item.initials || 'IN';
                 document.getElementById('detail-sender-name').textContent = item.sender_name || '';

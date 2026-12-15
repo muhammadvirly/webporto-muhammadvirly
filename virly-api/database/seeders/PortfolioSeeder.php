@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\CareerInquiry;
 use App\Models\PipelineStep;
 use Illuminate\Database\Seeder;
 
@@ -106,64 +105,6 @@ class PortfolioSeeder extends Seeder
                 ['step_number' => $step['step_number']],
                 $step
             );
-        }
-
-        if (CareerInquiry::count() === 0) {
-            $now = now();
-            CareerInquiry::create([
-                'ticket_code'     => '#INQ-001',
-                'sender_name'     => 'Arsya Pratama',
-                'sender_email'    => 'arsya@luminavisual.id',
-                'sender_role'     => 'Studio Director',
-                'organization'    => 'Lumina Visual Labs',
-                'category'        => 'Kontrak',
-                'engagement_type' => 'Kontrak 6 Bulan',
-                'subject'         => 'Tawaran Lead 3D Artist — Unreal Engine 5',
-                'message'         => 'Halo Virly, kami sedang mencari Lead 3D Artist untuk proyek visualisasi lingkungan real-time di Unreal Engine 5 selama 6 bulan. Apakah tersedia untuk diskusi jadwal minggu ini?',
-                'status'          => 'pending',
-                'sla_due_at'      => $now->copy()->addHours(20)->addMinutes(45),
-                'source'          => 'seed',
-                'created_at'      => $now->copy()->subHours(3),
-                'updated_at'      => $now->copy()->subHours(3),
-            ]);
-
-            CareerInquiry::create([
-                'ticket_code'     => '#INQ-002',
-                'sender_name'     => 'Clarissa Dewi',
-                'sender_email'    => 'clarissa@nusantaragames.id',
-                'sender_role'     => 'Talent Acquisition',
-                'organization'    => 'PT Digital Nusantara Games',
-                'category'        => 'Karier',
-                'engagement_type' => 'Full-Time',
-                'subject'         => 'Senior 3D Character Artist (Full-Time)',
-                'message'         => 'Kami tertarik dengan portofolio karakter stylized dan retopology Anda. Kami ingin mengundang Anda untuk sesi wawancara teknis posisi Senior 3D Character Artist.',
-                'status'          => 'pending',
-                'sla_due_at'      => $now->copy()->addHours(5)->addMinutes(20),
-                'source'          => 'seed',
-                'created_at'      => $now->copy()->subHours(18),
-                'updated_at'      => $now->copy()->subHours(18),
-            ]);
-
-            CareerInquiry::create([
-                'ticket_code'     => '#INQ-003',
-                'sender_name'     => 'Budi Santoso',
-                'sender_email'    => 'budi@archvizbandung.com',
-                'sender_role'     => 'Project Manager',
-                'organization'    => 'ArchViz Bandung',
-                'category'        => 'Kontrak',
-                'engagement_type' => 'Freelance',
-                'subject'         => 'Visualisasi Kawasan Medis Real-Time',
-                'message'         => 'Terima kasih atas penawaran dan detail pipeline Blender Cycles yang sudah dikirimkan. Kami siap lanjut ke tahap kickoff.',
-                'status'          => 'replied',
-                'reply_message'   => 'Terima kasih Pak Budi, jadwal kickoff dan daftar aset awal sudah saya siapkan.',
-                'replied_at'      => $now->copy()->subHours(20),
-                'sla_due_at'      => $now->copy()->subHours(1),
-                'response_hours'  => 3.4,
-                'is_sla_met'      => true,
-                'source'          => 'seed',
-                'created_at'      => $now->copy()->subHours(24),
-                'updated_at'      => $now->copy()->subHours(20),
-            ]);
         }
     }
 }

@@ -90,4 +90,6 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
     // 7. Pengaturan Sistem & Konfigurasi Portofolio (site_settings & admin account)
     Route::match(['post', 'put', 'patch'], '/system-settings', [InquiryController::class, 'updateSystem'])->name('system.update');
+    Route::get('/system-settings/export-json', [InquiryController::class, 'exportSystemJson'])->name('system.export-json');
+    Route::post('/system-settings/logout-other-sessions', [InquiryController::class, 'logoutOtherSessions'])->name('system.logout-others');
 });

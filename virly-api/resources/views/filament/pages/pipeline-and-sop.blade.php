@@ -34,7 +34,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 shrink-0">
-                        <a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm border border-surface-container-high/60 hover:bg-surface-container-low transition-all" href="https://portfolio3d-muhammadvirly.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        <a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm border border-surface-container-high/60 hover:bg-surface-container-low transition-all" href="{{ route('home') }}" target="_blank" rel="noopener noreferrer">
                             <span class="material-symbols-outlined text-primary text-[18px]">open_in_new</span>
                             <span>Pratinjau Live Web</span>
                         </a>
@@ -53,7 +53,7 @@
                                 Total Tahapan Aktif
                             </div>
                             <div id="kpi-active-count" class="font-headline-sm text-headline-sm text-on-surface font-bold">
-                                8 Langkah
+                                {{ \App\Models\PipelineStep::where('is_active', true)->count() }} Langkah
                             </div>
                             <div id="kpi-active-percent" class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-secondary-container">
                                 <span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
@@ -72,11 +72,11 @@
                                 Durasi Pipeline Rata-rata
                             </div>
                             <div class="font-headline-sm text-headline-sm text-on-surface font-bold">
-                                14-21 Hari
+                                Terstandar
                             </div>
                             <div class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-secondary-container">
                                 <span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
-                                <span>Standard Game &amp; Cinematic SOP</span>
+                                <span>Alur Produksi 3D Studio</span>
                             </div>
                         </div>
                         <div class="w-11 h-11 rounded-lg bg-secondary-container/50 flex items-center justify-center text-secondary">
@@ -91,7 +91,7 @@
                                 Status Standarisasi
                             </div>
                             <div class="font-headline-sm text-headline-sm text-on-surface font-bold">
-                                SOP v2.4 Rilis
+                                Live Sync DB
                             </div>
                             <div class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-secondary-container">
                                 <span class="material-symbols-outlined text-[16px] text-tertiary">sync</span>
@@ -116,7 +116,7 @@
                                 </div>
                                 <div class="min-w-0">
                                     <div id="toolbar-step-title" class="font-title-md text-title-md font-bold text-on-surface leading-tight truncate">
-                                        Daftar Tahapan Standar (8 Langkah)
+                                        Daftar Tahapan Standar ({{ \App\Models\PipelineStep::count() }} Langkah)
                                     </div>
                                     <div class="font-label-sm text-label-sm text-on-surface-variant">
                                         Klik Edit untuk tulis ulang, atau atur tombol On/Off visibilitas
@@ -478,7 +478,7 @@
                 <p id="saved-popup-subtitle" class="font-body-md text-body-md text-secondary truncate">Langkah 01 - Modeling &amp; Sculpting</p>
             </div>
             <div class="flex flex-col gap-space-xs pt-2">
-                <a href="https://portfolio3d-muhammadvirly.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold transition-colors">
+                <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold transition-colors">
                     Lihat di Portofolio
                 </a>
                 <button type="button" onclick="closeSavedPopup()" class="w-full py-2 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg font-medium transition-colors cursor-pointer">

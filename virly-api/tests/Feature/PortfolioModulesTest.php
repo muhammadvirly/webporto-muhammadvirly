@@ -180,6 +180,11 @@ class PortfolioModulesTest extends TestCase
             ->assertOk()
             ->assertSee('Interactive Architectural Walkthrough Unreal Engine 5')
             ->assertSee('Proyek Unggulan')
+            ->assertSee('Semua (1)')
+            ->assertSee('3D Visualization (1)')
+            ->assertDontSee('3D Game Dev (0)')
+            ->assertDontSee('Computer Vision (0)')
+            ->assertDontSee('href="#"', false)
             ->assertDontSee('Draft Web Portal');
 
         $published = Project::where('is_published', true)->firstOrFail();
@@ -261,7 +266,6 @@ class PortfolioModulesTest extends TestCase
             ->assertOk()
             ->assertDontSee('25+')
             ->assertSee('id="hero-stat-assets-count" class="font-headline-md text-headline-md text-primary">2<', false)
-            ->assertSee('id="hero-stat-pipeline-count" class="font-headline-md text-headline-md text-primary">01<', false)
             ->assertSee('/showcase/realtime-data', false);
 
         // Realtime JSON endpoint returns exact active counts, data, and hash version
@@ -670,5 +674,61 @@ class PortfolioModulesTest extends TestCase
         // 5. Logout clears auth cleanly and redirects to home
         $this->post('/logout')->assertRedirect('/');
         $this->assertGuest();
+    }
+
+    public function test_pesan_sla_clean_empty_state_no_dummy_seeding_and_accurate_sla(): void
+    {
+        // 1. Production seeding (DatabaseSeeder / PortfolioSeeder) does NOT insert dummy inquiries
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+        $this->assertSame(0, CareerInquiry::count());
+
+        // 2. Empty state renders cleanly with zero dummy names/codes
+        $emptyHtml = view('filament.pages.pesan-and-sla-karier', InquiryController::buildInboxPayload())->render();
+        $this->assertStringContainsString('Belum Ada Pesan Masuk', $emptyHtml);
+        $this->assertStringContainsString('Semua (0)', $emptyHtml);
+        $this->assertStringContainsString('Kontrak (0)', $emptyHtml);
+        $this->assertStringContainsString('Karier (0)', $emptyHtml);
+        $this->assertStringContainsString('Dibalas (0)', $emptyHtml);
+        $this->assertStringContainsString('id="inquiry-detail-empty"', $emptyHtml);
+        $this->assertStringNotContainsString('Arsya Pratama', $emptyHtml);
+        $this->assertStringNotContainsString('#INQ-001', $emptyHtml);
+
+        // 3. Clearing draft reverts status from draft to pending; sending computes accurate SLA
+        $inquiry = CareerInquiry::create([
+            'ticket_code'  => CareerInquiry::nextTicketCode(),
+            'sender_name'  => 'Rina Sari',
+            'sender_email' => 'rina@agency.id',
+            'category'     => 'Kontrak',
+            'subject'      => 'Proyek Motion 3D',
+            'message'      => 'Mohon info ketersediaan bulan ini.',
+            'status'       => 'pending',
+            'sla_due_at'   => now()->addHours(24),
+            'source'       => 'public_portfolio',
+        ]);
+
+        $this->actingAs($this->admin)
+            ->postJson("/admin/inquiries/{$inquiry->id}/reply", [
+                'action'        => 'draft',
+                'reply_content' => 'Draft awal.',
+            ])->assertOk()->assertJsonPath('data.status', 'draft');
+
+        $this->actingAs($this->admin)
+            ->postJson("/admin/inquiries/{$inquiry->id}/reply", [
+                'action'        => 'draft',
+                'reply_content' => '',
+            ])->assertOk()->assertJsonPath('data.status', 'pending');
+
+        $this->actingAs($this->admin)
+            ->postJson("/admin/inquiries/{$inquiry->id}/reply", [
+                'action'        => 'send',
+                'reply_content' => 'Halo Rina, saya tersedia minggu ini.',
+            ])->assertOk()
+              ->assertJsonPath('data.status', 'replied')
+              ->assertJsonPath('metrics.replied_count', 1)
+              ->assertJsonPath('metrics.waiting_count', 0);
+
+        $fresh = $inquiry->fresh();
+        $this->assertTrue($fresh->is_sla_met);
+        $this->assertGreaterThanOrEqual(0.1, $fresh->response_hours);
     }
 }

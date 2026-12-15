@@ -1,6 +1,31 @@
 @php
     $sys = $system ?? \App\Models\SiteSetting::current()->toSystemArray();
     $currentAdminEmail = $adminEmail ?? (auth()->user()?->email ?? (string) env('ADMIN_EMAIL', 'muhammadvirly350@gmail.com'));
+    $sessionsList = $activeSessions ?? [[
+        'id'          => 'current',
+        'is_current'  => true,
+        'ip_address'  => request()->ip() ?: '127.0.0.1',
+        'user_agent'  => 'Browser Aktif',
+        'last_active' => 'Online Sekarang',
+    ]];
+    $storageInfo = $storageStats ?? [
+        'total_upload_label' => '0 B',
+        'disk_total_label'   => 'Server Disk',
+        'disk_free_label'    => 'Tersedia',
+        'disk_used_pct'      => 0,
+        'assets_label'       => '0 B',
+        'slides_label'       => '0 B',
+        'other_label'        => '0 B',
+        'assets_pct'         => 0,
+        'slides_pct'         => 0,
+        'other_pct'          => 0,
+    ];
+    $summaryInfo = $contentSummary ?? [
+        'slides_active'      => 0,
+        'assets_active'      => 0,
+        'projects_published' => 0,
+        'inquiries_total'    => 0,
+    ];
 @endphp
 
 <div class="bg-[#faf8ff] font-body text-on-surface antialiased min-h-screen overflow-x-clip">
@@ -123,53 +148,39 @@
                                 </div>
 
                                 <div class="flex flex-col gap-3 pt-3 border-t border-slate-100">
-                                    <div class="flex items-center justify-between">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
                                         <div class="flex items-center gap-1.5">
                                             <span class="material-symbols-outlined text-[16px] text-slate-400">devices</span>
                                             <span class="text-[12px] text-slate-700 font-bold">Sesi Login Aktif</span>
                                         </div>
-                                        <button class="px-2.5 py-1 rounded-lg border border-red-200/80 bg-red-50 text-red-600 hover:bg-red-100 transition-colors text-[11px] font-semibold flex items-center gap-1 shadow-sm cursor-pointer" type="button">
+                                        <button id="btn-logout-other-sessions" class="px-2.5 py-1 rounded-lg border border-red-200/80 bg-red-50 text-red-600 hover:bg-red-100 transition-colors text-[11px] font-semibold flex items-center gap-1 shadow-sm cursor-pointer" type="button">
                                             <span class="material-symbols-outlined text-[13px]">power_settings_new</span>
-                                            <span>Log Out Semua Perangkat Lain</span>
+                                            <span>Log Out Perangkat Lain</span>
                                         </button>
                                     </div>
-                                    <div class="flex flex-col gap-2 min-w-0">
-                                        <div class="p-3 rounded-xl bg-[#f8f9fe] border border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[12px] min-w-0">
-                                            <div class="flex items-center gap-3 min-w-0">
-                                                <div class="w-7 h-7 rounded-lg bg-white border border-slate-200/70 flex items-center justify-center text-slate-600 shadow-sm shrink-0">
-                                                    <span class="material-symbols-outlined text-[16px]">laptop_mac</span>
-                                                </div>
-                                                <div class="flex flex-col min-w-0">
-                                                    <div class="flex items-center flex-wrap gap-2">
-                                                        <span class="font-bold text-slate-800 text-[12.5px]">Chrome 122 - macOS Sonoma</span>
-                                                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200/60 text-[10px] font-bold flex items-center gap-1">
-                                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                                            Perangkat Ini (Aktif)
-                                                        </span>
+                                    <div id="active-sessions-list" class="flex flex-col gap-2 min-w-0">
+                                        @foreach ($sessionsList as $sess)
+                                            <div class="p-3 rounded-xl bg-[#f8f9fe] border border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[12px] min-w-0">
+                                                <div class="flex items-center gap-3 min-w-0">
+                                                    <div class="w-7 h-7 rounded-lg bg-white border border-slate-200/70 flex items-center justify-center text-slate-600 shadow-sm shrink-0">
+                                                        <span class="material-symbols-outlined text-[16px]">{{ !empty($sess['is_current']) ? 'laptop_mac' : 'devices' }}</span>
                                                     </div>
-                                                    <span class="text-[11px] text-slate-400 truncate">Jakarta, Indonesia &bull; IP 182.253.114.92</span>
-                                                </div>
-                                            </div>
-                                            <span class="text-[11px] font-semibold text-emerald-600 shrink-0">Online Sekarang</span>
-                                        </div>
-                                        <div class="p-3 rounded-xl bg-[#f8f9fe] border border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[12px] min-w-0">
-                                            <div class="flex items-center gap-3 min-w-0">
-                                                <div class="w-7 h-7 rounded-lg bg-white border border-slate-200/70 flex items-center justify-center text-slate-600 shadow-sm shrink-0">
-                                                    <span class="material-symbols-outlined text-[16px]">phone_iphone</span>
-                                                </div>
-                                                <div class="flex flex-col min-w-0">
-                                                    <div class="flex items-center flex-wrap gap-2">
-                                                        <span class="font-bold text-slate-800 text-[12.5px]">Safari iOS - iPhone 15 Pro</span>
-                                                        <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-medium">Mobile App</span>
+                                                    <div class="flex flex-col min-w-0">
+                                                        <div class="flex items-center flex-wrap gap-2">
+                                                            <span class="font-bold text-slate-800 text-[12.5px] truncate">{{ $sess['user_agent'] }}</span>
+                                                            @if (!empty($sess['is_current']))
+                                                                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200/60 text-[10px] font-bold flex items-center gap-1">
+                                                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                                                    Sesi Saat Ini
+                                                                </span>
+                                                            @endif
+                                                        </div>
+                                                        <span class="text-[11px] text-slate-400 truncate">IP {{ $sess['ip_address'] }} &bull; {{ $sess['last_active'] }}</span>
                                                     </div>
-                                                    <span class="text-[11px] text-slate-400 truncate">Bandung, Indonesia &bull; Terakhir aktif 2 jam lalu</span>
                                                 </div>
+                                                <span class="text-[11px] font-semibold {{ !empty($sess['is_current']) ? 'text-emerald-600' : 'text-slate-500' }} shrink-0">{{ $sess['last_active'] }}</span>
                                             </div>
-                                            <button class="text-[11px] font-semibold text-red-500 hover:text-red-700 transition-colors flex items-center gap-1 cursor-pointer shrink-0" type="button">
-                                                <span class="material-symbols-outlined text-[13px]">logout</span>
-                                                <span>Keluarkan</span>
-                                            </button>
-                                        </div>
+                                        @endforeach
                                     </div>
                                 </div>
                             </div>
@@ -208,14 +219,14 @@
                                     </div>
                                     <p class="text-[11.5px] text-slate-400 leading-relaxed mt-0.5">Masukkan ID pengukuran Google Analytics 4 (GA4) untuk melacak kunjungan, interaksi 3D viewer, dan konversi formulir kontak secara akurat.</p>
                                 </div>
-                                <div class="grid grid-cols-2 gap-3 pt-2">
-                                    <div class="p-3 rounded-xl bg-[#f8f9fe] border border-slate-100 flex flex-col gap-1">
-                                        <span class="text-[11px] text-slate-400 font-medium">Pengunjung Aktif (30 Hari)</span>
-                                        <span class="text-[16px] text-slate-900 font-extrabold tracking-tight">1,842 Sesi</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                    <div class="p-3 rounded-xl bg-[#f8f9fe] border border-slate-100 flex flex-col gap-1 min-w-0">
+                                        <span class="text-[11px] text-slate-400 font-medium">Katalog Tayang Aktif</span>
+                                        <span class="text-[15px] text-slate-900 font-extrabold tracking-tight">{{ $summaryInfo['slides_active'] }} Video &bull; {{ $summaryInfo['assets_active'] }} Aset 3D</span>
                                     </div>
-                                    <div class="p-3 rounded-xl bg-[#f8f9fe] border border-slate-100 flex flex-col gap-1">
-                                        <span class="text-[11px] text-slate-400 font-medium">Interaksi 3D Model</span>
-                                        <span class="text-[16px] text-[#ea580c] font-extrabold tracking-tight">4,290 Putaran</span>
+                                    <div class="p-3 rounded-xl bg-[#f8f9fe] border border-slate-100 flex flex-col gap-1 min-w-0">
+                                        <span class="text-[11px] text-slate-400 font-medium">Proyek &amp; Tiket Masuk</span>
+                                        <span class="text-[15px] text-[#ea580c] font-extrabold tracking-tight">{{ $summaryInfo['projects_published'] }} Proyek &bull; {{ $summaryInfo['inquiries_total'] }} Pesan</span>
                                     </div>
                                 </div>
                             </div>
@@ -240,50 +251,21 @@
                             </div>
 
                             <div class="flex flex-col gap-4">
-                                <p class="text-[12px] text-slate-600 leading-relaxed">Unduh cadangan data berkala yang meliputi arsip katalog aset 3D, riwayat pesan masuk dan SLA, konfigurasi integrasi sistem, serta biodata profil seniman.</p>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                    <div class="p-4 rounded-xl bg-[#f8f9fe] border border-slate-200/80 hover:border-orange-200 transition-all flex flex-col justify-between gap-3">
-                                        <div class="flex flex-col gap-1.5">
-                                            <div class="flex items-center justify-between">
-                                                <div class="w-8 h-8 rounded-lg bg-orange-100 text-[#ea580c] flex items-center justify-center">
-                                                    <span class="material-symbols-outlined text-[18px]">folder_zip</span>
-                                                </div>
-                                                <span class="px-2 py-0.5 rounded bg-white text-slate-600 text-[10.5px] font-bold border border-slate-200/70">~14.8 MB</span>
-                                            </div>
-                                            <span class="font-bold text-slate-800 text-[13px] mt-1">Unduh Arsip Lengkap (.ZIP)</span>
-                                            <p class="text-[11.5px] text-slate-400 leading-snug">Manifest JSON, metadata 3D scene, konfigurasi &amp; thumbnail portofolio.</p>
+                                <p class="text-[12px] text-slate-600 leading-relaxed">Unduh cadangan konfigurasi sistem, katalog aset 3D, riwayat pesan masuk, tahapan pipeline, dan profil studio dalam format JSON terstruktur.</p>
+                                <div class="p-4 rounded-xl bg-[#f8f9fe] border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div class="flex items-start gap-3 min-w-0">
+                                        <div class="w-9 h-9 rounded-lg bg-[#dbeafe] text-[#2563eb] flex items-center justify-center shrink-0">
+                                            <span class="material-symbols-outlined text-[19px]">data_object</span>
                                         </div>
-                                        <button class="w-full py-2 px-3 rounded-lg bg-[#ea580c] hover:bg-[#d94e07] text-white text-[12px] font-semibold transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer" type="button">
-                                            <span class="material-symbols-outlined text-[16px]">download</span>
-                                            <span>Unduh ZIP Cadangan</span>
-                                        </button>
-                                    </div>
-                                    <div class="p-4 rounded-xl bg-[#f8f9fe] border border-slate-200/80 hover:border-blue-200 transition-all flex flex-col justify-between gap-3">
-                                        <div class="flex flex-col gap-1.5">
-                                            <div class="flex items-center justify-between">
-                                                <div class="w-8 h-8 rounded-lg bg-[#dbeafe] text-[#2563eb] flex items-center justify-center">
-                                                    <span class="material-symbols-outlined text-[18px]">data_object</span>
-                                                </div>
-                                                <span class="px-2 py-0.5 rounded bg-white text-slate-600 text-[10.5px] font-bold border border-slate-200/70">JSON Raw</span>
-                                            </div>
-                                            <span class="font-bold text-slate-800 text-[13px] mt-1">Ekspor Data Teknis (.JSON)</span>
-                                            <p class="text-[11.5px] text-slate-400 leading-snug">Struktur konfigurasi database, log histori pesan, dan mapping route aset.</p>
+                                        <div class="flex flex-col min-w-0">
+                                            <span class="font-bold text-slate-800 text-[13px]">Ekspor Data Lengkap Studio (.JSON)</span>
+                                            <span class="text-[11.5px] text-slate-500">Mencakup {{ $summaryInfo['slides_active'] }} video, {{ $summaryInfo['assets_active'] }} aset 3D, {{ $summaryInfo['projects_published'] }} proyek, &amp; {{ $summaryInfo['inquiries_total'] }} tiket pesan.</span>
                                         </div>
-                                        <button class="w-full py-2 px-3 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-[12px] font-semibold transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer" type="button">
-                                            <span class="material-symbols-outlined text-[16px]">code</span>
-                                            <span>Ekspor JSON</span>
-                                        </button>
                                     </div>
-                                </div>
-                                <div class="p-3.5 rounded-xl bg-[#edf4ff] border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11.5px]">
-                                    <div class="flex items-center gap-2 text-slate-700 font-medium">
-                                        <span class="material-symbols-outlined text-[#2563eb] text-[18px]">history</span>
-                                        <span>Riwayat Backup: <strong class="text-slate-900 font-semibold">12 Mei 2025, 14:30 WIB</strong> &bull; Backup Otomatis Cloud</span>
-                                    </div>
-                                    <button class="px-3 py-1.5 rounded-lg bg-white border border-blue-100 hover:bg-blue-50 text-[#2563eb] text-[11px] font-bold transition-all shrink-0 self-start sm:self-auto flex items-center gap-1 shadow-sm cursor-pointer" type="button">
-                                        <span class="material-symbols-outlined text-[14px]">sync</span>
-                                        <span>Pencadangan Sekarang</span>
-                                    </button>
+                                    <a href="{{ route('admin.system.export-json') }}" class="px-4 py-2 rounded-lg bg-[#ea580c] hover:bg-[#d94e07] text-white text-[12px] font-semibold transition-all shadow-sm inline-flex items-center justify-center gap-1.5 shrink-0">
+                                        <span class="material-symbols-outlined text-[16px]">download</span>
+                                        <span>Unduh Backup JSON</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -501,53 +483,53 @@
                                 </div>
                                 <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 border border-emerald-200/60 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                    Sehat (42%)
+                                    Disk {{ $storageInfo['disk_used_pct'] }}%
                                 </span>
                             </div>
 
                             <div class="flex flex-col gap-4">
                                 <div class="flex flex-col gap-2">
-                                    <div class="flex items-center justify-between text-[12px]">
-                                        <span class="font-bold text-slate-800">428.6 GB <span class="text-slate-400 font-normal">/ 1024 GB (1 TB SSD NVMe)</span></span>
-                                        <span class="text-[12px] font-bold text-[#ea580c]">41.8%</span>
+                                    <div class="flex items-center justify-between text-[12px] gap-2">
+                                        <span class="font-bold text-slate-800">{{ $storageInfo['total_upload_label'] }} <span class="text-slate-400 font-normal">Media Upload &bull; Free {{ $storageInfo['disk_free_label'] }}</span></span>
+                                        <span class="text-[12px] font-bold text-[#ea580c] shrink-0">{{ $storageInfo['disk_used_pct'] }}%</span>
                                     </div>
                                     <div class="w-full h-2 rounded-full bg-[#f2f3ff] overflow-hidden flex">
-                                        <div class="bg-[#ea580c] h-full rounded-l-full" style="width: 27.7%"></div>
-                                        <div class="bg-[#2563eb] h-full" style="width: 10.9%"></div>
-                                        <div class="bg-amber-500 h-full rounded-r-full" style="width: 3.2%"></div>
+                                        <div class="bg-[#ea580c] h-full rounded-l-full" style="width: {{ $storageInfo['assets_pct'] }}%"></div>
+                                        <div class="bg-[#2563eb] h-full" style="width: {{ $storageInfo['slides_pct'] }}%"></div>
+                                        <div class="bg-amber-500 h-full rounded-r-full" style="width: {{ $storageInfo['other_pct'] }}%"></div>
                                     </div>
                                 </div>
                                 <div class="flex flex-col gap-2 pt-1">
                                     <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#f8f9fe] border border-slate-100 text-[12px]">
                                         <div class="flex items-center gap-2">
                                             <span class="w-2.5 h-2.5 rounded-full bg-[#ea580c] shrink-0"></span>
-                                            <span class="text-slate-700 font-medium">Berkas Aset 3D (.blend, .fbx, .obj)</span>
+                                            <span class="text-slate-700 font-medium">Gambar Aset 3D (storage/assets-3d)</span>
                                         </div>
-                                        <span class="font-bold text-slate-800">284 GB</span>
+                                        <span class="font-bold text-slate-800">{{ $storageInfo['assets_label'] }}</span>
                                     </div>
                                     <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#f8f9fe] border border-slate-100 text-[12px]">
                                         <div class="flex items-center gap-2">
                                             <span class="w-2.5 h-2.5 rounded-full bg-[#2563eb] shrink-0"></span>
-                                            <span class="text-slate-700 font-medium">Video &amp; Showcase Renders (MP4, ProRes)</span>
+                                            <span class="text-slate-700 font-medium">Video Showcase (storage/hero-slides)</span>
                                         </div>
-                                        <span class="font-bold text-slate-800">112 GB</span>
+                                        <span class="font-bold text-slate-800">{{ $storageInfo['slides_label'] }}</span>
                                     </div>
                                     <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#f8f9fe] border border-slate-100 text-[12px]">
                                         <div class="flex items-center gap-2">
                                             <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
-                                            <span class="text-slate-700 font-medium">Tekstur PBR &amp; Cache</span>
+                                            <span class="text-slate-700 font-medium">Thumbnail Proyek &amp; Avatar Profil</span>
                                         </div>
-                                        <span class="font-bold text-slate-800">32.6 GB</span>
+                                        <span class="font-bold text-slate-800">{{ $storageInfo['other_label'] }}</span>
                                     </div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-[#edf4ff] border border-blue-100 flex items-center justify-between text-[11.5px]">
                                     <div class="flex items-center gap-2 text-slate-700 font-medium">
-                                        <span class="material-symbols-outlined text-[#2563eb] text-[16px]">cloud_sync</span>
-                                        <span>Google Drive &amp; GitHub LFS</span>
+                                        <span class="material-symbols-outlined text-[#2563eb] text-[16px]">folder</span>
+                                        <span>Total Kapasitas Disk: {{ $storageInfo['disk_total_label'] }}</span>
                                     </div>
                                     <span class="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                        Sinkron
+                                        Aktif
                                     </span>
                                 </div>
                             </div>
@@ -632,6 +614,23 @@
 
             document.getElementById('btn-toggle-email-edit')?.addEventListener('click', () => {
                 document.getElementById('admin-email-edit-row')?.classList.toggle('hidden');
+            });
+
+            document.getElementById('btn-logout-other-sessions')?.addEventListener('click', async () => {
+                try {
+                    const res = await fetch(`{{ route('admin.system.logout-others') }}`, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                        },
+                    });
+                    const json = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(json.message || 'Gagal membersihkan sesi lain.');
+                    showSystemToast(json.message || 'Sesi perangkat lain dibersihkan.');
+                } catch (err) {
+                    showSystemToast(err.message, true);
+                }
             });
 
             function resetFormValues() {

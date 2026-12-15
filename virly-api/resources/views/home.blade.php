@@ -155,7 +155,7 @@
             @include('sections.hero')
             @include('sections.about')
             @include('sections.galeri-aset')
-            @include('sections.pipeline')
+            <!-- @include('sections.pipeline') -->
             @include('sections.projects')
             @include('sections.showcase-video')
         </div>

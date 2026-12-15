@@ -119,12 +119,14 @@ class CareerInquiry extends Model
         } elseif (!$this->sla_due_at) {
             $slaRemainingLabel = 'Aktif';
         } elseif ($secondsLeft <= 0) {
-            $overHours = (int) floor(abs($secondsLeft) / 3600);
-            $slaRemainingLabel = "Lewat {$overHours}j";
+            $overSeconds = abs($secondsLeft);
+            $overHours = (int) floor($overSeconds / 3600);
+            $overMins = (int) floor(($overSeconds % 3600) / 60);
+            $slaRemainingLabel = $overHours > 0 ? "Lewat {$overHours}j {$overMins}m" : "Lewat {$overMins}m";
         } else {
             $hours = (int) floor($secondsLeft / 3600);
             $mins = (int) floor(($secondsLeft % 3600) / 60);
-            $slaRemainingLabel = "Sisa {$hours}j {$mins}m";
+            $slaRemainingLabel = $hours > 0 ? "Sisa {$hours}j {$mins}m" : "Sisa {$mins}m";
         }
 
         return [
